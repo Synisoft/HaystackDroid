@@ -1,6 +1,11 @@
-# OpenHaystack Mobile (HaystackDroid)
+# 📡 HaystackDroid
 
-![HaystackDroid App Screenshot](docs/screenshot.png)
+> **Clean-room Native Android OpenHaystack & Apple Find My Client**
+
+[![Android](https://img.shields.io/badge/Platform-Android_API_21%2B-brightgreen.svg)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-blue.svg)](https://kotlinlang.org)
+[![Compose](https://img.shields.io/badge/UI-Jetpack_Compose-blueviolet.svg)](https://developer.android.com/jetpack/compose)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 HaystackDroid is an experimental native Android application (written in Kotlin with Jetpack Compose) that generates and manages OpenHaystack-compatible cryptographic tag keys, broadcasts Bluetooth Low Energy (BLE) advertisements directly from your phone, and fetches & decrypts location reports from Apple's crowdsourced Find My network.
 
