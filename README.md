@@ -1,13 +1,13 @@
 # 📡 HaystackDroid
 
-> **Clean-room Native Android OpenHaystack & Apple Find My Client**
+> **Unofficial Kotlin Port of OpenHaystack Mobile**
 
 [![Android](https://img.shields.io/badge/Platform-Android_API_21%2B-brightgreen.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-blue.svg)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/UI-Jetpack_Compose-blueviolet.svg)](https://developer.android.com/jetpack/compose)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](LICENSE)
 
-HaystackDroid is an experimental native Android application (written in Kotlin with Jetpack Compose) that generates and manages OpenHaystack-compatible cryptographic tag keys, broadcasts Bluetooth Low Energy (BLE) advertisements directly from your phone, and fetches & decrypts location reports from Apple's crowdsourced Find My network.
+HaystackDroid is an experimental, unofficial Kotlin port of OpenHaystack Mobile for Android (built with Jetpack Compose). It generates and manages OpenHaystack-compatible cryptographic tag keys, provides an experimental feature to broadcast BLE advertisements directly from your phone, and fetches & decrypts location reports from Apple's crowdsourced Find My network.
 
 ## Status
 
@@ -50,8 +50,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
    - Tap **"Add Tag"** in the app to create a new tag.
    - The app auto-generates a new NIST P-224 cryptographic key pair (Advertised Key, Public Key, and Private Key).
 2. **Broadcast / Hardware Flashing**:
-   - Toggle **"Broadcast as Phone Tag"** on a tag to broadcast its Find My BLE payload directly from your phone's Bluetooth transmitter.
-   - Alternatively, copy the **Advertised Key (Hex)** and flash it to an ESP32 or nRF52 board running OpenHaystack firmware.
+   - **Broadcast as Phone Tag (Experimental)**: Toggle the broadcast switch on a tag to transmit its Find My BLE payload directly from your phone's Bluetooth transmitter.
+   - **External Hardware (Recommended)**: Alternatively, copy the **Advertised Key (Hex)** and flash it to an ESP32 or nRF52 board running OpenHaystack firmware for reliable, continuous operation.
 3. **Configure Apple Credentials**:
    - Navigate to the **Settings** tab.
    - Enter your **Apple ID** and **SearchParty Token** (and optional custom Anisette proxy URL) to authenticate with Apple's `gateway.icloud.com` endpoint.
@@ -62,7 +62,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## Limitations
 
 - **Find My App Compatibility**: Custom OpenHaystack tags do **not** appear in Apple's official iOS Find My app's *Items* tab. Locations appear exclusively inside this app.
-- **Android BLE Advertising**: Bluetooth LE peripheral advertising on Android is highly device-dependent and may be unreliable or unsupported on older Bluetooth hardware. A dedicated ESP32 or nRF52 micro-controller running OpenHaystack firmware is recommended for continuous operation.
+- **Experimental Phone BLE Advertising**: Bluetooth LE peripheral advertising from Android phones is device-dependent, hardware-specific, and may be unreliable across different phone chipsets or power-saving modes. A dedicated ESP32 or nRF52 tag running OpenHaystack firmware is recommended.
 - **Unofficial Endpoints**: Find My location report fetching relies on Apple's internal SearchParty network API, which can change or stop working at any time without notice.
 - **Latency**: Location reports depend on nearby iPhones/iPads detecting your tag's BLE broadcast and relaying encrypted coordinates. Updates may take minutes to hours.
 
@@ -74,8 +74,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Credits
 
-This application is inspired by and built upon the concepts introduced by the [OpenHaystack project](https://github.com/seemoo-lab/openhaystack) developed by SEEMOO at Technische Universität Darmstadt. This repository contains a separate, clean-room native Android implementation in Kotlin and Jetpack Compose.
+This application is an unofficial native Android port inspired by and built upon the concepts introduced by the [OpenHaystack project](https://github.com/seemoo-lab/openhaystack) developed by SEEMOO at Technische Universität Darmstadt.
 
 ## License
 
-See the [LICENSE](LICENSE) file for license rights and limitations.
+Licensed under the [GNU Affero General Public License v3.0 (AGPLv3)](LICENSE).
