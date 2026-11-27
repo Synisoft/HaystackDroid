@@ -1,6 +1,8 @@
-# OpenHaystack Mobile (Android)
+# OpenHaystack Mobile (HaystackDroid)
 
-OpenHaystack Mobile is an experimental native Android application (written in Kotlin with Jetpack Compose) that generates and manages OpenHaystack-compatible cryptographic tag keys, broadcasts Bluetooth Low Energy (BLE) advertisements directly from your phone, and fetches & decrypts location reports from Apple's crowdsourced Find My network.
+![HaystackDroid App Screenshot](docs/screenshot.png)
+
+HaystackDroid is an experimental native Android application (written in Kotlin with Jetpack Compose) that generates and manages OpenHaystack-compatible cryptographic tag keys, broadcasts Bluetooth Low Energy (BLE) advertisements directly from your phone, and fetches & decrypts location reports from Apple's crowdsourced Find My network.
 
 ## Status
 
